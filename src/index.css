@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Nunito', system-ui, -apple-system, sans-serif;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Fredoka', 'Nunito', system-ui, sans-serif;
+    letter-spacing: 0.01em;
+  }
+
+  button {
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  button:focus-visible {
+    outline: 4px solid #facc15;
+    outline-offset: 3px;
+  }
+}
+
+@keyframes cloudDrift {
+  0% {
+    transform: translateX(-8%);
+  }
+  50% {
+    transform: translateX(8%);
+  }
+  100% {
+    transform: translateX(-8%);
+  }
+}
+
+@keyframes animalBreathe {
+  0%, 100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.018) translateY(-4px);
+  }
+}
+
+@keyframes animalSwim {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-8px) translateY(-5px) rotate(-1.5deg);
+  }
+  75% {
+    transform: translateX(8px) translateY(4px) rotate(1.5deg);
+  }
+}
+
+@keyframes animalHop {
+  0%, 100% {
+    transform: translateY(0px) scaleY(1);
+  }
+  20% {
+    transform: translateY(4px) scaleY(0.96);
+  }
+  50% {
+    transform: translateY(-22px) scaleY(1.03);
+  }
+  80% {
+    transform: translateY(0px) scaleY(0.98);
+  }
+}
+
+@keyframes animalWalk {
+  0%, 100% {
+    transform: translateX(0px) rotate(0deg);
+  }
+  25% {
+    transform: translateX(-7px) translateY(-4px) rotate(-1.2deg);
+  }
+  75% {
+    transform: translateX(7px) translateY(-4px) rotate(1.2deg);
+  }
+}
+
+@keyframes animalFly {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  35% {
+    transform: translateY(-16px) translateX(-6px) scale(1.03);
+  }
+  70% {
+    transform: translateY(-8px) translateX(6px) scale(1.01);
+  }
+}
+
+@keyframes animalFlap {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translateY(-12px) rotate(-2deg) scale(1.03);
+  }
+  50% {
+    transform: translateY(-4px) rotate(2deg) scale(1.01);
+  }
+  75% {
+    transform: translateY(-10px) rotate(-1.5deg) scale(1.03);
+  }
+}
+
+@keyframes starPop {
+  0% {
+    transform: scale(0.3) rotate(-25deg);
+    opacity: 0;
+  }
+  65% {
+    transform: scale(1.2) rotate(10deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes gentleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-cloud-slow {
+  animation: cloudDrift 22s ease-in-out infinite;
+}
+
+.animate-cloud-medium {
+  animation: cloudDrift 16s ease-in-out infinite reverse;
+}
+
+.animate-animal-breathe {
+  animation: animalBreathe 4s ease-in-out infinite;
+}
+
+.animate-animal-swim {
+  animation: animalSwim 3.2s ease-in-out infinite;
+}
+
+.animate-animal-hop {
+  animation: animalHop 1.3s ease-in-out infinite;
+}
+
+.animate-animal-walk {
+  animation: animalWalk 1.6s ease-in-out infinite;
+}
+
+.animate-animal-fly {
+  animation: animalFly 2.2s ease-in-out infinite;
+}
+
+.animate-animal-flap {
+  animation: animalFlap 1.2s ease-in-out infinite;
+}
+
+.animate-star-pop {
+  animation: starPop 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.animate-gentle-float {
+  animation: gentleFloat 3s ease-in-out infinite;
+}
+
+/* Tactile 3D accessible buttons for SDLB Tunadaksa */
+.btn-tactile {
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+
+.btn-tactile:hover:not(:disabled) {
+  filter: brightness(1.05);
+  transform: translateY(-2px);
+}
+
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(3px);
+}
